@@ -1,0 +1,584 @@
+{
+  "generated_at": "2026-12-22T04:32:39.223654+09:00",
+  "today": "2026-12-22",
+  "deploy_url": "https://koreansumilim.github.io/health-insurance-calc/",
+  "passed": 93,
+  "failed": 0,
+  "total": 93,
+  "metrics": {
+    "desktop_landing": {
+      "docScrollWidth": 1280,
+      "innerWidth": 1280,
+      "offenders": []
+    },
+    "mobile_landing": {
+      "docScrollWidth": 390,
+      "innerWidth": 390,
+      "offenders": []
+    },
+    "console_errors": [],
+    "page_errors": [],
+    "external_requests": [],
+    "failed_requests": []
+  },
+  "results": [
+    {
+      "id": "static.root",
+      "name": "index.html HTTP 200 text/html",
+      "ok": true,
+      "detail": "200 text/html 45929b"
+    },
+    {
+      "id": "static.styles.css",
+      "name": "styles.css HTTP 200 (css)",
+      "ok": true,
+      "detail": "200 text/css 19966b"
+    },
+    {
+      "id": "static.app.js",
+      "name": "app.js HTTP 200 (javascript)",
+      "ok": true,
+      "detail": "200 text/javascript 32957b"
+    },
+    {
+      "id": "static.config.js",
+      "name": "config.js HTTP 200 (javascript)",
+      "ok": true,
+      "detail": "200 text/javascript 3751b"
+    },
+    {
+      "id": "static.robots.txt",
+      "name": "robots.txt HTTP 200 (text/plain)",
+      "ok": true,
+      "detail": "200 text/plain 99b"
+    },
+    {
+      "id": "static.sitemap.xml",
+      "name": "sitemap.xml HTTP 200 (xml)",
+      "ok": true,
+      "detail": "200 text/xml 297b"
+    },
+    {
+      "id": "static.nojekyll",
+      "name": ".nojekyll empty file",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "seo.robots",
+      "name": "robots.txt Allow + Sitemap",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "seo.sitemap",
+      "name": "sitemap.xml loc = deploy URL · lastmod 2026-12-22",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "seo.title",
+      "name": "title: 2027 지역가입자 건강보험료 계산기 · 피부양자 자격 진단 | 건보나침반",
+      "ok": true,
+      "detail": "2027 지역가입자 건강보험료 계산기 · 피부양자 자격 진단 | 건보나침반"
+    },
+    {
+      "id": "seo.description",
+      "name": "description: 2027·7.19%·0.9994%·211.5원·피부양자 2,000만원/5.4억",
+      "ok": true,
+      "detail": "177자"
+    },
+    {
+      "id": "seo.canonical",
+      "name": "canonical = deploy URL",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "seo.og",
+      "name": "OG title/description/url/image/type/locale ko_KR",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "seo.twitter",
+      "name": "twitter summary_large_image card",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "seo.verify_meta",
+      "name": "google-site-verification meta tag",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "seo.lang",
+      "name": "html lang=ko + robots index,follow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "seo.jsonld.faq",
+      "name": "JSON-LD FAQPage 10문항",
+      "ok": true,
+      "detail": "10"
+    },
+    {
+      "id": "seo.jsonld.app",
+      "name": "JSON-LD WebApplication + 무료 offer",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "seo.faq_match",
+      "name": "화면 FAQ 10문항 ↔ JSON-LD 질문 완전 일치",
+      "ok": true,
+      "detail": "10 vs 10"
+    },
+    {
+      "id": "policy.constants",
+      "name": "POLICY: 2027 7.19% · 장기요양 0.9994%/13.90% · 211.5원 · 하한 20,160 · 상한 4,591,740",
+      "ok": true,
+      "detail": "rate=0.0719 care=0.139"
+    },
+    {
+      "id": "policy.grade_table",
+      "name": "재산등급 60등급 표 길이 60 · 1등급 22점 · 60등급 2,341점 · 경계값 450/778,124",
+      "ok": true,
+      "detail": "len=60 t58=778124 t59=inf"
+    },
+    {
+      "id": "policy.dependent_limits",
+      "name": "피부양자 기준: 소득 2,000 · 재산 5.4억/9억 · 형제 1.8억 · 사업 500만",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "policy.grade_eval",
+      "name": "gradeOf(0→0점, 450→1등급22, 451→2등급44, 15000→22등급535, 25000→26등급637, 100000→38등급1001, 900000→60등급2341)",
+      "ok": true,
+      "detail": "[(0, 0), (1, 22), (2, 44), (22, 535), (26, 637), (39, 1041), (60, 2341)]"
+    },
+    {
+      "id": "engine.reg_cases",
+      "name": "calcRegional 독립 Python 대조 22케이스",
+      "ok": true,
+      "detail": "22/22 "
+    },
+    {
+      "id": "engine.wp_cases",
+      "name": "calcWorkplace 독립 Python 대조 8케이스",
+      "ok": true,
+      "detail": "8/8 "
+    },
+    {
+      "id": "engine.dep_cases",
+      "name": "evaluateDependent 독립 Python 대조 27케이스",
+      "ok": true,
+      "detail": "27/27 "
+    },
+    {
+      "id": "dom.default_tab",
+      "name": "기본 탭 = 지역가입자 보험료 · 패널 노출",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "dom.default_total",
+      "name": "기본값(국민연금 연 1,200만·전세 2억) → 월 지역보험료 40,940원",
+      "ok": true,
+      "detail": "40,940원"
+    },
+    {
+      "id": "dom.default_parts",
+      "name": "건강보험료 35,950원 · 장기요양 4,990원 · 2026년 대비 +270원",
+      "ok": true,
+      "detail": "35,950원 / 4,990원 / +270원"
+    },
+    {
+      "id": "dom.default_sub",
+      "name": "요약: 소득분 35,950원 + 재산분 0원 · 장기요양 4,990원",
+      "ok": true,
+      "detail": "소득분 35,950원 + 재산분 0원 · 장기요양 4,990원"
+    },
+    {
+      "id": "dom.default_breakdown",
+      "name": "내역: 반영 소득 600만원·소득월액 50만원·소득분 35,950원·재산 0원·등급 없음 0점·재산분 0원",
+      "ok": true,
+      "detail": "반영 소득 (연) 600만원 (금융소득 1,000만원 이하 제외) 소득월액 (÷ 12) 500,000원 소득분 (소득월액 × 7.19%) 35,950원 전월세 평가액 6,000만원 재산 공제 후 금액 (1억원 공제) 0만원 재산 등급 · 점수 등급 없음 · 0점 재산분 (점수 × 211.5원) 0원 장기요양보험료 (건보료 × 13.90%) 4,990원 2026년(13.14%)이었다면 40,670원"
+    },
+    {
+      "id": "dom.default_note",
+      "name": "기본 안내: 2027년 요율·공단 공개 기준 참고용 모의계산 문구",
+      "ok": true,
+      "detail": "2027년 요율(건강보험 7.19% · 장기요양 13.90%)과 공단 공개 기준으로 계산한 참고용 모의계산이에요."
+    },
+    {
+      "id": "dom.preset_freelancer",
+      "name": "프리랜서 사업소득 3,600만 → 건강보험료 215,700원 · 장기요양 29,980원 · 합계 245,680원",
+      "ok": true,
+      "detail": "245,680원 / 215,700원 / 29,980원 / +1,640원"
+    },
+    {
+      "id": "dom.preset_noincome",
+      "name": "무소득·전세 2억 → 하한 20,160원 + 장기요양 2,800원 = 22,960원",
+      "ok": true,
+      "detail": "22,960원 20,160원 2,800원"
+    },
+    {
+      "id": "dom.min_note",
+      "name": "소득월액 28만원 이하 → 하한 20,160원 안내 문구",
+      "ok": true,
+      "detail": "소득월액이 28만원 이하라 소득분은 하한 20,160원이 적용됐어요. 여기에 재산분이 더해집니다."
+    },
+    {
+      "id": "dom.preset_owner",
+      "name": "집 과표 2.5억 → 재산 1.5억(22등급 535점) → 재산분 113,150원 · 합계 151,840원",
+      "ok": true,
+      "detail": "22등급 · 535점 / 113,150원 / 151,840원"
+    },
+    {
+      "id": "dom.farm_cut",
+      "name": "농어촌 22% 경감 → 245,680원 − 54,040원 = 191,640원",
+      "ok": true,
+      "detail": "191,640원"
+    },
+    {
+      "id": "dom.financial_1000_excluded",
+      "name": "이자·배당 1,000만원 → 합산 제외 → 245,680원 유지",
+      "ok": true,
+      "detail": "245,680원"
+    },
+    {
+      "id": "dom.financial_1001_included",
+      "name": "이자·배당 1,001만원 → 전액 합산 → 313,980원",
+      "ok": true,
+      "detail": "313,980원 / 275,670원"
+    },
+    {
+      "id": "dom.cap",
+      "name": "소득 10억 → 건강보험료 상한 4,591,740원 · 장기요양 638,250원 · 합계 5,229,990원",
+      "ok": true,
+      "detail": "5,229,990원 / 건강보험료가 월 상한(4,591,740원, 2026년 고시)에 닿았어요. 2027년 상·하한은 연말 고시로 다시 정해집니다."
+    },
+    {
+      "id": "dom.reg_reset",
+      "name": "초기화 → 기본 40,940원 복귀 · 근로·연금 1200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "dom.copy_result",
+      "name": "결과 복사 → 월 지역보험료 40,940원·건강보험료·장기요양·소득분/재산분 포함",
+      "ok": true,
+      "detail": "2027 지역가입자 건강보험료 — 건보나침반 | 월 지역보험료 40,940원 (건강보험료 35,950원 + 장기요양보험료 4,990원) | 소득분 35,950원 · 재산분 0원 | 2026년(요양 13.14%) 대비 +270원"
+    },
+    {
+      "id": "dom.copy_link",
+      "name": "링크 복사 → tab=regional·re=2400 포함",
+      "ok": true,
+      "detail": "ds=0&dp=0?tab=regional&re=2400&rb=0&rf=0&rp=0&rd=20000&rr=0&rn=1&farm=0&wp=300&rel=spouse&da=58&de=0&db=0&df=0&dh=0&dl=0&dd=0&dm=0&ds=0&dp=0"
+    },
+    {
+      "id": "dom.wp_tab",
+      "name": "직장가입자 탭 클릭 → 패널 전환",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "dom.wp_default",
+      "name": "보수월액 300만원 → 본인 122,840원 (건강 107,850 + 장기요양 14,990) · 2026년 대비 +820원",
+      "ok": true,
+      "detail": "122,840원 / 107,850원 / 14,990원 / +820원"
+    },
+    {
+      "id": "dom.wp_employer",
+      "name": "회사 부담 동일 122,840원 · 내역에 전체 건보료 215,700원",
+      "ok": true,
+      "detail": "122,840원"
+    },
+    {
+      "id": "dom.wp_500",
+      "name": "보수월액 500만원 → 204,730원 (건강 179,750 + 장기요양 24,980) · +1,370원",
+      "ok": true,
+      "detail": "204,730원 / 24,980원 / +1,370원"
+    },
+    {
+      "id": "dom.wp_reset",
+      "name": "직장가입자 초기화 → 300만원 122,840원",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "dom.dep_default",
+      "name": "피부양자 기본(소득·재산 0) → 자격 유지 가능 · 요건 충족",
+      "ok": true,
+      "detail": "피부양자 자격 유지 가능 / 요건 충족"
+    },
+    {
+      "id": "dom.dep_ok_reasons",
+      "name": "충족 사유 3건 표시 (소득·사업·재산)",
+      "ok": true,
+      "detail": "3"
+    },
+    {
+      "id": "dom.dep_income_over",
+      "name": "근로·연금 2,400만원 → 탈락 · 사유에 '2,000만원' · 배지 badge-coral",
+      "ok": true,
+      "detail": "소득 합계가 연 2,000만원을 넘어요 (현재 2,400만원)"
+    },
+    {
+      "id": "dom.dep_prop_mid_ok",
+      "name": "재산 과표 6억·소득 0 → 5.4억 초과~9억 이하 · 소득 1,000만원 이하 조건 충족 → 유지 가능",
+      "ok": true,
+      "detail": "판정 소득 합계 | 0만원 | 소득 기준 | 연 2,000만원 이하 | 재산세 과세표준 | 6억원 | 재산 구간 | 5.4억 초과 ~ 9억 이하 — 소득 1,000만원 이하 조건 충족"
+    },
+    {
+      "id": "dom.dep_prop_mid_fail",
+      "name": "같은 재산 구간에서 소득 1,200만원 → 탈락 · 사유 '1,000만원 이하'",
+      "ok": true,
+      "detail": "재산 과표가 5.4억원을 넘는 구간에서는 연 소득이 1,000만원 이하여야 해요 (현재 1,200만원)"
+    },
+    {
+      "id": "dom.dep_prop_over9",
+      "name": "재산 과표 9.5억 → 소득 무관 탈락 · 사유 '9억원을 넘어요'",
+      "ok": true,
+      "detail": "재산세 과세표준이 9억원을 넘어요 (현재 9억 5,000만원)"
+    },
+    {
+      "id": "dom.dep_biz_noreg_ok",
+      "name": "사업자등록 없음 + 사업소득 400만원 → 500만원 예외로 유지 가능",
+      "ok": true,
+      "detail": "소득 합계 400만원 — 연 2,000만원 이하 ✓ | 사업소득 400만원 — 예외 요건 충족 ✓ | 5.4억원 이하 — 재산 요건 충족 ✓"
+    },
+    {
+      "id": "dom.dep_biz_reg_fail",
+      "name": "사업자등록 체크 → 탈락 · 사유 '사업자등록이 있으면'",
+      "ok": true,
+      "detail": "사업자등록이 있으면 사업소득이 0원이어야 해요 (현재 400만원)"
+    },
+    {
+      "id": "dom.dep_rental_fail",
+      "name": "주택임대소득 체크 → 사업소득 500만원 예외 없음 → 탈락",
+      "ok": true,
+      "detail": "주택임대소득이 있으면 사업소득 500만원 예외가 적용되지 않아요"
+    },
+    {
+      "id": "dom.dep_biz_over500",
+      "name": "사업소득 600만원 → 탈락 · 사유 '500만원을 넘어요'",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "dom.dep_biz_disabled500",
+      "name": "장애인도 600만원은 예외 초과 → 탈락 유지",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "dom.dep_sibling_age",
+      "name": "형제·자매 58세 → 부양요건 미충족 탈락 (만 30세 미만·65세 이상·장애인 아님)",
+      "ok": true,
+      "detail": "형제·자매 부양요건 미충족 — 만 30세 미만·65세 이상·장애인 등이어야 해요"
+    },
+    {
+      "id": "dom.dep_sibling_ok",
+      "name": "형제·자매 70세 → 부양요건 충족 · 유지 가능",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "dom.dep_sibling_disabled_ok",
+      "name": "형제·자매 40세 장애인 → 부양요건 충족 · 유지 가능",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "dom.dep_spouse_over",
+      "name": "기혼 · 배우자 소득 2,500만원 → 탈락 · 사유 '배우자 소득'",
+      "ok": true,
+      "detail": "배우자 소득이 연 2,000만원을 넘어요 (현재 2,500만원)"
+    },
+    {
+      "id": "dom.copy_dep",
+      "name": "피부양자 결과 복사 → 판정·소득 합계·재산 구간 포함",
+      "ok": true,
+      "detail": "2027 피부양자 자격 진단 — 건보나침반 | 판정: 소득·재산 요건 충족 (부양요건 별도 확인) | 소득 합계 0만원 · 5.4억원 이하 — 재산 요건 충족"
+    },
+    {
+      "id": "dom.query_workplace",
+      "name": "쿼리 복원: tab=workplace&wp=500 → 직장가입자 탭 · 204,730원",
+      "ok": true,
+      "detail": "True / 204,730원"
+    },
+    {
+      "id": "dom.query_dependent",
+      "name": "쿼리 복원: tab=dependent&de=2400 → 피부양자 탈락 · 독립 모델 일치",
+      "ok": true,
+      "detail": "피부양자 탈락 예상 vs ref eligible=False"
+    },
+    {
+      "id": "slots.paidkit_default",
+      "name": "기본: AI 부수익 진단기 배너 활성 · CTA = ai-income-finder · target _blank rel noopener",
+      "ok": true,
+      "detail": "https://koreansumilim.github.io/ai-income-finder/"
+    },
+    {
+      "id": "config.coupang_mid_ready",
+      "name": "config.js coupangMidBanner: 기본 enabled:false · url '' · 자연스러운 팁 카피 · 공식 대가성 문구 준비",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "config.coupang_bottom_ready",
+      "name": "config.js coupangBanner: 기본 enabled:false · url '' · 공식 대가성 문구 준비",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "slots.off_by_default",
+      "name": "기본: 쿠팡 중간·하단 슬롯 off (hidden)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "layout.desktop.landing",
+      "name": "desktop 초기 화면 가로 스크롤 0 (1280px)",
+      "ok": true,
+      "detail": "scrollWidth=1280 / inner=1280 / 넘침=0"
+    },
+    {
+      "id": "layout.desktop.faq_open",
+      "name": "desktop FAQ 모두 펼침 가로 스크롤 0",
+      "ok": true,
+      "detail": "scrollWidth=1280 / 넘침=0"
+    },
+    {
+      "id": "layout.mobile.landing",
+      "name": "mobile 초기 화면 가로 스크롤 0 (390px)",
+      "ok": true,
+      "detail": "scrollWidth=390 / inner=390 / 넘침=0"
+    },
+    {
+      "id": "layout.mobile.faq_open",
+      "name": "mobile FAQ 모두 펼침 가로 스크롤 0",
+      "ok": true,
+      "detail": "scrollWidth=390 / 넘침=0"
+    },
+    {
+      "id": "layout.mobile.best",
+      "name": "모바일 기본 결과 40,940원",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "layout.mobile.result_overflow",
+      "name": "모바일 결과 카드 후 가로 스크롤 0",
+      "ok": true,
+      "detail": "scrollWidth=390 / 넘침=0"
+    },
+    {
+      "id": "layout.mobile.tap_target",
+      "name": "모바일 탭·계산 버튼 높이 44px 이상",
+      "ok": true,
+      "detail": "pill 44px btn 46px"
+    },
+    {
+      "id": "layout.mobile.tabs",
+      "name": "모바일 3개 탭 전환 후 가로 스크롤 0",
+      "ok": true,
+      "detail": "wp=0 dep=0"
+    },
+    {
+      "id": "slots.mock_mid_visible_first_load",
+      "name": "중간 쿠팡 팁 카드: 첫 로드부터 상시 노출(계산·입력 전) · 활성 상태",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "slots.mock_mid_link",
+      "name": "중간 카드 전체가 단축 URL 링크 · target _blank · rel noopener sponsored",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "slots.mock_mid_copy",
+      "name": "중간 카드: kicker·title·desc·CTA·쿠팡 파트너스 표기",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "slots.mock_mid_disclosure",
+      "name": "대가성 문구 공식 원문 그대로 + 11px 회색 캡션",
+      "ok": true,
+      "detail": "11px"
+    },
+    {
+      "id": "slots.mock_mid_position",
+      "name": "중간 카드가 계산기 카드 바로 아래(첫 화면 동선) · 결과 카드와 겹치지 않음",
+      "ok": true,
+      "detail": "card bottom=1538 mid y=1556"
+    },
+    {
+      "id": "slots.mock_bottom_link",
+      "name": "하단 쿠팡 배너: 활성 · 단축 URL · rel noopener sponsored · 공식 대가성 문구",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "slots.mock_stack",
+      "name": "결과 하단: AI 진단기 배너(위) → 쿠팡 배너(아래) 위아래 스택 · 겹침 없음",
+      "ok": true,
+      "detail": "kit y=3945 h=161 / coupang y=4120"
+    },
+    {
+      "id": "slots.mock_order",
+      "name": "순서: 중간 카드 → 진단기 배너 → 하단 쿠팡 배너",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "slots.mock_overflow",
+      "name": "배너 3종 활성 상태 데스크톱 가로 스크롤 0",
+      "ok": true,
+      "detail": "scrollWidth=1280 / 넘침=0"
+    },
+    {
+      "id": "slots.mock_mobile",
+      "name": "모바일: 중간 카드 첫 로드부터 노출 · 가로 스크롤 0",
+      "ok": true,
+      "detail": "scrollWidth=390 / 넘침=0"
+    },
+    {
+      "id": "runtime.console",
+      "name": "콘솔 에러 0",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "id": "runtime.pageerror",
+      "name": "페이지 예외 0",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "id": "runtime.external",
+      "name": "외부 네트워크 요청 0",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "id": "runtime.failed",
+      "name": "리소스 로드 실패 0",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "id": "preview.og",
+      "name": "OG 이미지 previews/og.png 생성 (1200×630)",
+      "ok": true,
+      "detail": "116640b"
+    }
+  ]
+}
