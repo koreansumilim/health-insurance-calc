@@ -250,6 +250,27 @@ input[type="number"]:focus, select:focus { border-color: var(--mint); background
 .footer-meta { display: flex; gap: 16px; font-size: 13px; font-weight: 700; color: var(--ink-soft); }
 .toast { position: fixed; left: 50%; bottom: 26px; transform: translateX(-50%); background: var(--ink); color: #fff; padding: 11px 18px; border-radius: 999px; font-size: 13.5px; font-weight: 700; z-index: 200; box-shadow: 0 12px 24px -12px rgba(0, 0, 0, .5); max-width: calc(100vw - 32px); text-align: center; }
 
+/* ---------- 함께 보면 좋은 실전 가이드 — 2팀 전자책 카드 (결과 영역 아래 · 라일락 에디터 카드) ---------- */
+.ebook-guide-slot { margin-top: 18px; min-width: 0; }
+.ebook-guide-slot[hidden] { display: none; }
+.book-guide { display: flex; align-items: center; gap: 26px; padding: 24px 26px; border-radius: var(--radius); border: 1px solid #D5CCF5; background: linear-gradient(120deg, #FFFFFF 0%, var(--lilac-soft) 58%, var(--mint-soft) 135%); box-shadow: var(--shadow); }
+.book-guide-cover { position: relative; flex: 0 0 auto; width: 118px; height: 158px; display: flex; flex-direction: column; justify-content: space-between; padding: 14px 12px 12px 20px; border-radius: 5px 12px 12px 5px; border: 1px solid #D5CCF5; background: linear-gradient(155deg, #FFFFFF 0%, var(--lilac-soft) 46%, var(--mint-soft) 100%); box-shadow: inset 7px 0 0 rgba(255, 255, 255, 0.7), 0 10px 20px rgba(70, 56, 28, 0.14); }
+.book-guide-cover::before { content: ""; position: absolute; left: 8px; top: 6px; bottom: 6px; width: 2px; border-radius: 2px; background: rgba(36, 52, 47, 0.14); }
+.book-guide-cover-kicker { align-self: flex-start; padding: 3px 7px; border-radius: 999px; background: rgba(255, 255, 255, 0.82); border: 1px solid #D5CCF5; font-size: 10px; font-weight: 800; letter-spacing: 0.01em; color: var(--lilac-deep); white-space: nowrap; }
+.book-guide-cover-title { font-size: 14.5px; font-weight: 800; line-height: 1.38; letter-spacing: -0.03em; color: var(--ink); word-break: keep-all; }
+.book-guide-cover-author { font-size: 10.5px; font-weight: 700; color: var(--ink-soft); opacity: 0.78; }
+.book-guide-body { flex: 1 1 auto; min-width: 0; }
+.book-guide-kicker { display: inline-block; padding: 4px 10px; border-radius: 999px; background: rgba(255, 255, 255, 0.78); border: 1px solid #D5CCF5; font-size: 12px; font-weight: 800; color: var(--lilac-deep); }
+.book-guide-title { margin: 10px 0 0; font-size: 21px; font-weight: 800; line-height: 1.38; letter-spacing: -0.03em; color: var(--ink); }
+.book-guide-desc { margin: 8px 0 0; font-size: 14px; line-height: 1.65; color: var(--muted); }
+.book-guide-points { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.book-guide-points li { padding: 4px 9px; border-radius: 7px; background: rgba(255, 255, 255, 0.8); border: 1px solid #D5CCF5; font-size: 12px; font-weight: 700; color: var(--ink-soft); }
+.book-guide-foot { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px 18px; margin-top: 14px; }
+.book-guide-meta { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 9px; margin: 0; }
+.book-guide-price { font-size: 19px; font-weight: 800; letter-spacing: -0.02em; color: var(--ink); }
+.book-guide-note { font-size: 12px; font-weight: 600; color: var(--muted); }
+.book-guide .btn { white-space: nowrap; flex: 0 0 auto; }
+
 /* ---------- responsive ---------- */
 @media (max-width: 960px) {
   .hero-grid { grid-template-columns: 1fr; gap: 24px; }
@@ -271,6 +292,13 @@ input[type="number"]:focus, select:focus { border-color: var(--mint); background
   .promo-card { padding: 18px 16px; }
   .promo-action { align-items: stretch; width: 100%; }
   .promo-action .btn { width: 100%; }
+  .book-guide { flex-direction: column; align-items: stretch; gap: 16px; padding: 18px 16px; }
+  .book-guide-cover { width: 108px; height: 136px; padding: 11px 9px 10px 18px; }
+  .book-guide-cover-kicker { font-size: 9px; padding: 3px 6px; }
+  .book-guide-cover-title { font-size: 12px; }
+  .book-guide-cover-author { font-size: 9.5px; white-space: nowrap; }
+  .book-guide-title { font-size: 18px; }
+  .book-guide .btn { width: 100%; }
   .footer-inner { flex-direction: column; }
   .guide-card { padding: 18px 16px; }
   .mini-table { font-size: 11.5px; }

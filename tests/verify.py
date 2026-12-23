@@ -27,6 +27,12 @@ AI_FINDER_URL = "https://koreansumilim.github.io/ai-income-finder/"
 OFFICIAL_DISCLOSURE = "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다."
 MOCK_MID_URL = "https://link.coupang.com/a/MOCKGUNBO1"
 MOCK_BOTTOM_URL = "https://link.coupang.com/a/MOCKGUNBO2"
+LIVE_MID_URL = "https://link.coupang.com/a/jFJAasLlOS"
+LIVE_BOTTOM_URL = "https://link.coupang.com/a/jFJn97DjXw"
+EBOOK_GUIDE_TITLE = "5060도 따라하는 국민연금 기초연금 가이드"
+EBOOK_GUIDE_PRICE = "10,000원"
+EBOOK_GUIDE_URL = "https://kmong.com/gig/933740"
+EBOOK_GUIDE_CTA = "가이드 살펴보기"
 
 BUNDLED_LIBS = "/workspace/.local/chromium-deps/root/usr/lib/x86_64-linux-gnu"
 if os.path.isdir(BUNDLED_LIBS):
@@ -552,13 +558,73 @@ def main():
             cp_m = re.search(r"coupangBanner:\s*\{([\s\S]*?)\n  \}", cfg_src)
             cm_block = cm_m.group(1) if cm_m else ""
             cp_block = cp_m.group(1) if cp_m else ""
-            check("config.coupang_mid_ready", "config.js coupangMidBanner: 기본 enabled:false · url '' · 자연스러운 팁 카피 · 공식 대가성 문구 준비",
-                  bool(cm_block) and "enabled: false" in cm_block and "url: ''" in cm_block and ("disclosure: '" + OFFICIAL_DISCLOSURE + "'") in cm_block and "kicker:" in cm_block and "title:" in cm_block and "ctaLabel:" in cm_block)
-            check("config.coupang_bottom_ready", "config.js coupangBanner: 기본 enabled:false · url '' · 공식 대가성 문구 준비",
-                  bool(cp_block) and "enabled: false" in cp_block and "url: ''" in cp_block and ("disclosure: '" + OFFICIAL_DISCLOSURE + "'") in cp_block)
-            check("slots.off_by_default", "기본: 쿠팡 중간·하단 슬롯 off (hidden)",
-                  page.get_attribute("#coupang-mid-slot", "data-slot-state") == "off" and page.locator("#coupang-mid-slot").is_hidden()
-                  and page.get_attribute("#coupang-banner-slot", "data-slot-state") == "off" and page.locator("#coupang-banner-slot").is_hidden())
+            check("config.coupang_mid_ready", "config.js coupangMidBanner: 라이브 활성 · 발급 단축 링크 · 건강 일지 팁 카피 · 공식 대가성 문구",
+                  bool(cm_block) and "enabled: true" in cm_block and ("url: '" + LIVE_MID_URL + "'") in cm_block and ("disclosure: '" + OFFICIAL_DISCLOSURE + "'") in cm_block and "kicker:" in cm_block and "title:" in cm_block and "ctaLabel:" in cm_block and "건강 일지" in cm_block)
+            check("config.coupang_bottom_ready", "config.js coupangBanner: 라이브 활성 · 발급 단축 링크 · 공식 대가성 문구",
+                  bool(cp_block) and "enabled: true" in cp_block and ("url: '" + LIVE_BOTTOM_URL + "'") in cp_block and ("disclosure: '" + OFFICIAL_DISCLOSURE + "'") in cp_block)
+            eg_m = re.search(r"ebookGuide:\s*\{([\s\S]*?)\n  \}", cfg_src)
+            eg_block = eg_m.group(1) if eg_m else ""
+            check("config.ebook_guide_active", "config.js ebookGuide 라이브 활성(enabled:true) + 2팀 전자책 제목·가격·링크·CTA·noopener(비스폰서)",
+                  bool(eg_block) and "enabled: true" in eg_block
+                  and ("title: '" + EBOOK_GUIDE_TITLE + "'") in eg_block
+                  and ("price: '" + EBOOK_GUIDE_PRICE + "'") in eg_block
+                  and ("url: '" + EBOOK_GUIDE_URL + "'") in eg_block
+                  and ("ctaLabel: '" + EBOOK_GUIDE_CTA + "'") in eg_block
+                  and "rel: 'noopener'" in eg_block and "sponsored" not in eg_block
+                  and "disclosure:" not in eg_block,
+                  "ebookGuide → " + EBOOK_GUIDE_URL)
+            check("slots.live_active", "기본: 쿠팡 중간·하단 슬롯 활성 · 발급 단축 링크 2건 · rel noopener sponsored · 공식 문구",
+                  page.get_attribute("#coupang-mid-slot", "data-slot-state") == "active" and page.locator("#coupang-mid-card").is_visible()
+                  and page.get_attribute("#coupang-mid-card", "href") == LIVE_MID_URL and page.get_attribute("#coupang-mid-card", "rel") == "noopener sponsored"
+                  and "건강 일지" in page.inner_text("#coupang-mid-card") and page.inner_text("#coupang-mid-disclosure").strip() == OFFICIAL_DISCLOSURE
+                  and page.get_attribute("#coupang-banner-slot", "data-slot-state") == "active" and page.locator("#coupang-banner").is_visible()
+                  and page.get_attribute("#coupang-cta", "href") == LIVE_BOTTOM_URL and page.get_attribute("#coupang-cta", "rel") == "noopener sponsored"
+                  and page.inner_text("#coupang-disclosure").strip() == OFFICIAL_DISCLOSURE)
+            eg = page.evaluate("""() => {
+              const q=(s)=>document.querySelector(s);
+              const el=q('#ebook-guide-card');
+              const r=el?el.getBoundingClientRect():null;
+              const mid=q('#coupang-mid-card'); const mr=mid?mid.getBoundingClientRect():null;
+              const guide=q('#guide'); const gr=guide?guide.getBoundingClientRect():null;
+              const cont=q('#calc .container'); const cr=cont?cont.getBoundingClientRect():null;
+              return {
+                state: q('#ebook-guide-slot') ? q('#ebook-guide-slot').getAttribute('data-slot-state') : '',
+                hidden: q('#ebook-guide-slot') ? q('#ebook-guide-slot').hidden : true,
+                tag: el ? el.tagName : '',
+                kicker: el && q('.book-guide-kicker') ? q('.book-guide-kicker').textContent : '',
+                title: q('#ebook-guide-title') ? q('#ebook-guide-title').textContent : '',
+                desc: el && q('.book-guide-desc') ? q('.book-guide-desc').textContent : '',
+                points: Array.from(document.querySelectorAll('#ebook-guide-card .book-guide-points li')).map(x => x.textContent),
+                price: el && q('.book-guide-price') ? q('.book-guide-price').textContent : '',
+                note: el && q('.book-guide-note') ? q('.book-guide-note').textContent : '',
+                cta: q('#ebook-guide-cta') ? q('#ebook-guide-cta').textContent.trim() : '',
+                href: q('#ebook-guide-cta') ? q('#ebook-guide-cta').getAttribute('href') : '',
+                target: q('#ebook-guide-cta') ? q('#ebook-guide-cta').getAttribute('target') : '',
+                rel: q('#ebook-guide-cta') ? q('#ebook-guide-cta').getAttribute('rel') : '',
+                text: el ? el.textContent : '',
+                rect: r ? {top: Math.round(r.top + window.scrollY), bottom: Math.round(r.bottom + window.scrollY), x: Math.round(r.x), w: Math.round(r.width), h: Math.round(r.height)} : null,
+                midBottom: mr ? Math.round(mr.bottom + window.scrollY) : null,
+                guideTop: gr ? Math.round(gr.top + window.scrollY) : null,
+                contX: cr ? Math.round(cr.x) : null, contW: cr ? Math.round(cr.width) : null
+              };
+            }""")
+            check("slots.ebook_guide_active", "기본 상태에서 ebookGuide(2팀 전자책) 활성: 카드형<article> · 지정 kicker·제목·가격·구성칩·CTA · 새 창 noopener(비스폰서) · 쿠팡 파트너스 문구 없음",
+                  eg["hidden"] is False and eg["state"] == "active" and eg["tag"] == "ARTICLE"
+                  and eg["kicker"] == "함께 보면 좋은 실전 가이드"
+                  and eg["title"] == EBOOK_GUIDE_TITLE and len(eg["desc"]) > 40
+                  and len(eg["points"]) == 3 and all(len(p) > 3 for p in eg["points"])
+                  and eg["price"] == EBOOK_GUIDE_PRICE and "크몽" in eg["note"]
+                  and eg["cta"] == EBOOK_GUIDE_CTA and eg["href"] == EBOOK_GUIDE_URL
+                  and eg["target"] == "_blank" and eg["rel"] == "noopener"
+                  and "쿠팡 파트너스" not in eg["text"],
+                  f"{eg['title']} · {eg['href']} · {eg['rel']}")
+            check("slots.ebook_guide_position", "전자책 가이드 카드는 중간 쿠팡 카드 아래·기준 가이드 섹션(#guide) 위 · 계산기 컨테이너와 같은 폭",
+                  eg["rect"] and eg["midBottom"] is not None and eg["guideTop"] is not None
+                  and eg["rect"]["top"] >= eg["midBottom"] - 1
+                  and eg["rect"]["bottom"] <= eg["guideTop"]
+                  and eg["rect"]["x"] == eg["contX"] and eg["rect"]["w"] == eg["contW"]
+                  and eg["rect"]["h"] > 120,
+                  f"mid bottom={eg['midBottom']} / ebook top={eg['rect']['top'] if eg['rect'] else None} / guide top={eg['guideTop']}")
 
             # ---------------- layout desktop ----------------
             def layout_checks(pg, label, expected_w):
@@ -589,6 +655,16 @@ def main():
             static_header(mp, True)
             layout_checks(mp, "mobile", 390)
             check("layout.mobile.best", "모바일 기본 결과 40,940원", mp.inner_text("#reg-total") == "40,940원")
+            mob_eg = mp.evaluate("""() => {
+              const a = document.querySelector('#ebook-guide-card');
+              if (!a) return null;
+              const r = a.getBoundingClientRect();
+              return {w: Math.round(r.width), h: Math.round(r.height), href: document.getElementById('ebook-guide-cta').getAttribute('href'), overflow: document.documentElement.scrollWidth};
+            }""")
+            check("slots.mobile_ebook_guide", "모바일 390px: 전자책 가이드 카드 노출(폭 390px 이내 · 링크 유지 · 가로 스크롤 0)",
+                  mob_eg and mob_eg["w"] <= 390 and mob_eg["h"] > 200
+                  and mob_eg["href"] == EBOOK_GUIDE_URL and mob_eg["overflow"] <= 390,
+                  mob_eg)
             mp.screenshot(path=os.path.join(PREVIEWS, "mobile_landing.png"))
             mp.locator("#reg-result-card").scroll_into_view_if_needed(); mp.wait_for_timeout(120)
             mp.screenshot(path=os.path.join(PREVIEWS, "mobile_result.png"))
@@ -637,6 +713,9 @@ def main():
             static_header(cmp_, True)
             ov_cm = overflow_info(cmp_)
             check("slots.mock_mobile", "모바일: 중간 카드 첫 로드부터 노출 · 가로 스크롤 0", cmp_.locator("#coupang-mid-card").is_visible() and ov_cm["docScrollWidth"] <= 390 and not ov_cm["offenders"], f"scrollWidth={ov_cm['docScrollWidth']} / 넘침={len(ov_cm['offenders'])}")
+            check("slots.custom_config_ebook_off", "ebookGuide 미설정 시 전자책 가이드 슬롯은 숨겨짐(slot-state=off)",
+                  cp.get_attribute("#ebook-guide-slot", "data-slot-state") == "off" and cp.locator("#ebook-guide-slot").is_hidden() and cp.inner_html("#ebook-guide-slot") == "",
+                  f"state={cp.get_attribute('#ebook-guide-slot', 'data-slot-state')}")
             cmctx.close(); cctx.close()
 
             # ---------------- runtime ----------------
